@@ -1,0 +1,257 @@
+/* ===== 기본 설정 ===== */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --text-sub: #64748b;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-soft: #dbeafe;
+  --border: #e2e8f0;
+  --nav-height: 64px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* 버튼 클릭 시 부드럽게 스크롤 */
+  scroll-padding-top: var(--nav-height); /* 고정 내비게이션에 가려지지 않도록 */
+}
+
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== 내비게이션 ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.nav-logo {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.nav nav a {
+  margin-left: 24px;
+  font-weight: 500;
+  color: var(--text-sub);
+  transition: color 0.2s;
+}
+
+.nav nav a:hover {
+  color: var(--primary);
+}
+
+/* ===== 소개 섹션 ===== */
+.about {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-height) + 40px) 0 60px;
+}
+
+.about-hello {
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.about-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.highlight {
+  color: var(--primary);
+}
+
+.about-desc {
+  max-width: 600px;
+  font-size: 1.1rem;
+  color: var(--text-sub);
+  margin-bottom: 40px;
+}
+
+.skills {
+  margin-bottom: 48px;
+}
+
+.skills-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.skill-list,
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-list li {
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* 프로젝트로 이동 버튼 */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== 프로젝트 섹션 ===== */
+.projects {
+  padding: 100px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 40px;
+}
+
+.project-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.card-header {
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.card-summary {
+  color: var(--text-sub);
+}
+
+.tag-list {
+  margin-bottom: 28px;
+}
+
+.tag-list li {
+  padding: 4px 12px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card-body {
+  display: grid;
+  gap: 24px;
+}
+
+.card-item {
+  padding-left: 16px;
+  border-left: 3px solid var(--primary);
+}
+
+.card-item h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.card-item p {
+  color: var(--text);
+}
+
+.card-item p + p {
+  margin-top: 10px;
+}
+
+.card-item code {
+  padding: 1px 6px;
+  background: var(--primary-soft);
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ===== 푸터 ===== */
+.footer {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 600px) {
+  .nav {
+    padding: 0 16px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .project-card {
+    padding: 24px;
+  }
+}
